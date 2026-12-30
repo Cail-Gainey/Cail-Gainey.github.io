@@ -71,7 +71,8 @@ def build_repository(root, output, base_url):
                 package_url="../" + quote(relative, safe="/"), source_url=escape(source_url, quote=True)))
         index = "".join(stanzas).encode()
         indexes = {"Packages": index, "Packages.gz": gzip.compress(index, mtime=0), "Packages.bz2": bz2.compress(index)}
-        release = ["Origin: Cail-Gainey", f"Label: Cail-Gainey {scheme}", "Suite: stable", f"Codename: {scheme}",
+        # Sileo 在 flat 源中也强制检查 Components；缺少该字段会直接丢弃 Release。
+        release = ["Origin: Cail-Gainey", f"Label: Cail-Gainey {scheme}", "Suite: stable", f"Codename: {scheme}", "Components: main",
                    f"Architectures: {architecture}", f"Date: {date}", f"Description: Cail-Gainey packages for {scheme}"]
         for label, algorithm in (("MD5Sum", "md5"), ("SHA1", "sha1"), ("SHA256", "sha256"), ("SHA512", "sha512")):
             release.append(label + ":")

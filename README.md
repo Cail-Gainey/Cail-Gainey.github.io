@@ -11,6 +11,8 @@
 
 ## 发布与存储
 
+两套 flat 源的 `Release` 均包含 `Components: main`。Sileo 及 RootHide 分支会检查此字段；仅下载成功或校验和正确不足以证明插件可显示。公开发布验收同时检查该字段与架构。
+
 项目先发布公开 GitHub Release，再调用本仓库的 `sync-project.yml`，传入 `project`、`tag`、`version` 和目标仓库专用 `source_deploy_key`。同步脚本保留其他项目及历史包，每个项目发布的包以一个提交追加到包池：
 
 ```text

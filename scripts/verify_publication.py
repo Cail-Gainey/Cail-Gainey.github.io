@@ -23,6 +23,8 @@ def verify_once(base_url, project, packages):
             release = parse_fields(response.read().decode())
         if release.get("Architectures") != architecture:
             raise ValueError(f"{scheme} Release 架构不匹配")
+        if release.get("Components") != "main":
+            raise ValueError(f"{scheme} Release 缺少或包含错误的 Components，Sileo 无法读取插件列表")
         checksums = {}
         for line in release.get("SHA256", "").splitlines():
             if line.strip():
